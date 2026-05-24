@@ -23,7 +23,7 @@ public class AdminInitializer {
     @Bean
     public CommandLineRunner createAdmin() {
         return args -> {
-            String adminEmail = "admin@smarthire.com";
+            String adminEmail = "admin@gmail.com";
             if (!userRepository.existsByEmail(adminEmail)) {
                 User admin = new User();
                 admin.setName("Admin");
@@ -33,7 +33,7 @@ public class AdminInitializer {
                 admin.setSkills(new ArrayList<>());
                 admin.setCertifications(new ArrayList<>());
                 userRepository.save(admin);
-                System.out.println("=== Admin Created: admin@smarthire.com / admin123 ===");
+                System.out.println("=== Admin Created: admin@gmail.com / admin123 ===");
             }
         };
     }

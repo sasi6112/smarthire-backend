@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -114,7 +115,8 @@ public class AuthService {
         company.setRole(Role.ROLE_COMPANY);
         companyRepository.save(company);
     }
-
+    
+    @Transactional
     public LoginResponse login(LoginRequest request) {
 
         // Validate login fields
